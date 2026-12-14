@@ -2,9 +2,10 @@
 
 일상과 실무를 위한 AI 활용·비교 노트. Jekyll(Chirpy 7.6) + GitHub Pages.
 
-- 사이트: https://spearthrower.github.io/
-- 저장소: https://github.com/SpearThrower/SpearThrower.github.io
+- 사이트: https://spearthrower.github.io/-/
+- 저장소: https://github.com/SpearThrower/-
 - 배포: `main` 브랜치에 푸시하면 `.github/workflows/pages-deploy.yml` 이 빌드·배포합니다.
+  (Settings → Pages → Build and deployment → Source 가 **GitHub Actions** 로 설정되어 있어야 합니다.)
 
 ## 글쓰기
 
@@ -64,3 +65,8 @@ adsense:
 
 이 저장소는 Chirpy 7.6.0 의 `_layouts/default.html`, `_layouts/post.html` 을 복사해 수정한 상태입니다.
 `Gemfile` 은 `~> 7.6.0` 으로 고정해 두었습니다. 테마를 올리면 두 파일을 새 버전과 다시 맞춰야 합니다.
+
+## 저장소 이름을 바꾸고 싶다면
+
+지금 주소는 `https://spearthrower.github.io/-/` 입니다. 저장소 이름을 `SpearThrower.github.io` 로 바꾸면
+주소가 `https://spearthrower.github.io/` 로 짧아집니다. 그때 `_config.yml` 의 `baseurl` 을 `""` 로 바꿔야 합니다.
