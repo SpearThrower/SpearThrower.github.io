@@ -171,7 +171,7 @@ pwa:
 # ------------------------------------------------------------------
 adsense:
   enabled: true
-  client: "ca-pub-XXXXXXXXXXXXXXXX"
+  client: "ca-pub-8330917780229320"
   slot_top: "0000000000"
   slot_bottom: "0000000000"
 
