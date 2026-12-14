@@ -1,5 +1,5 @@
 ---
-title: "나노 바나나 3: 8K 레이어와 SynthID 워터마크, 그리고 무료로 남는 것"
+title: "나노 바나나 3 활용법"
 date: 2026-12-14 09:00:00 +0900
 categories: [AI 도구]
 tags: [나노 바나나 3, Gemini, 이미지 생성, SynthID, 무료 AI]
