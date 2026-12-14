@@ -21,6 +21,7 @@
   {%- assign ads_ready = true -%}
 {%- endif -%}
 
+{%- if site.adsense.enabled -%}
 <div class="adsense-wrap adsense-{{ ads_name }}" data-adsense-slot="{{ ads_name }}">
   {%- if ads_ready -%}
     <ins
@@ -45,3 +46,4 @@
     -->
   {%- endif -%}
 </div>
+{%- endif -%}
