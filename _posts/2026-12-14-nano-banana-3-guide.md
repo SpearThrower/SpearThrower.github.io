@@ -4,7 +4,7 @@ title: "나노 바나나 3 실전 활용법: 레이어 분리와 투명 배경�
 date: 2026-12-14 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [나노 바나나 3, Gemini, 이미지 생성, 레이어 분리, SVG 추출, 블로그 제작]
-description: "구글 나노 바나나 3의 레이어 분리, 투명 배경 PNG, 편집 가능한 SVG 출력 기능을 분석합니다. 이전 세대 이미지 모델과 달라진 핵심 변화부터 블로그 썸네일 제작, 피클 AI 비서 자동화 워크플로우 적용법까지 실전 프롬프트와 함께 정리했습니다."
+description: "나노바나나3가 바뀐 점을 짚어보고 최신기능 활용법을 살펴봅니다."
 image:
   path: /assets/img/posts/Gemini_Generated_Image_1h75f1h75f1h75f1.png
   alt: "구글의 나노 바나나"
