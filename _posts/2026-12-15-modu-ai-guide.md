@@ -5,7 +5,7 @@ categories: [AI 도구, 실무 활용]
 tags: [모두의AI, 에이닷올, 톡톡박사, 이음큐브, 공공AI]
 description: "12월 15일 문을 연 정부 무료 AI '모두의 AI'를 실제 사용 리뷰와 체험기를 바탕으로 비교"
 image:
-  path: /assets/img/posts/2026-12-15-korea-modu-ai-guide-cover.jpg
+  path: /assets/img/posts/243690_249901_3254.png
   alt: ""
 toc: true
 ---
