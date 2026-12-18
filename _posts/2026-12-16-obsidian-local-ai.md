@@ -1,9 +1,9 @@
 ---
-title: "옵시디언에 Ollama 로컬 AI 연결하기: 노트 요약·질문·검색을 Notion AI와 비교"
+title: "옵시디언에 Ollama 로컬 AI 연결하기"
 date: 2026-12-16 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [옵시디언, Ollama, 로컬AI, NotionAI, 개인정보보호]
-description: "옵시디언에 Ollama와 임베딩 모델을 붙여 활용하는 방법을 소개합니다."
+description: "옵시디언에 Ollama와 임베딩 모델을 붙여 활용하는 방법 소개."
 image:
   path: /assets/img/posts/2026-12-16-obsidian-local-ai-cover.jpg
   alt: ""
@@ -24,7 +24,7 @@ toc: true
 | 인터넷 없이 | 사용 불가 | 요약·질의 가능 |
 | 모바일 | 앱에서 바로 | PC 서버 연결 필요 |
 
-Notion AI는 워크스페이스 페이지를 색인으로 만들고, 질문이 들어오면 임베딩(Embedding, 문장 뜻을 숫자 좌표로 바꾼 것)이 가까운 페이지를 추려 외부 대규모 언어 모델에 넘긴다. 데이터는 클라우드로 나간다. Notion 공식 문서는 기본 설정에서 학습에 쓰지 않고, Free·Plus·Business 요금제에서는 AI 제공자가 데이터를 30일 이하로 보관한 뒤 지운다고 밝힌다. 반대로 Ollama는 기본값으로 `127.0.0.1`의 11434 포트(컴퓨터 안에서 프로그램을 구분하는 번호)에만 요청을 받는다. 로컬 요청에는 API 키가 없다. 프롬프트와 응답은 ollama.com으로 돌아가지 않고, `OLLAMA_NO_CLOUD=1`로 클라우드 기능도 끈다. Notion AI도 편리하다. 데이터 통제가 우선이면 로컬이 답이다.
+Notion AI는 워크스페이스 페이지를 색인으로 만들고, 질문이 들어오면 임베딩(Embedding, 문장 뜻을 숫자 좌표로 바꾼 것)이 가까운 페이지를 추려 외부 대규모 언어 모델에 넘긴다. 이때 데이터는 클라우드로 나간다.
 
 ## 무엇을 할 수 있나
 
