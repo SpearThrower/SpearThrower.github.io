@@ -159,21 +159,14 @@ pwa:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
 
 # ------------------------------------------------------------------
-# Google AdSense (수동 삽입)
+# Google AdSense (자동광고)
 #
-#  1) client: 애드센스 콘솔 > 계정 정보의 "게시자 ID" (ca-pub-...)
-#  2) slot_top / slot_bottom: 광고 단위 만들기에서 나오는 data-ad-slot 번호
-#
-#  세 값을 실제 값으로 바꾸면 자동으로 다음이 적용됩니다.
-#   - <head> 에 애드센스 로더 스크립트 삽입 (_includes/metadata-hook.html)
-#   - 글 상단·하단에 <ins class="adsbygoogle"> 광고 단위 출력 (_includes/adsense.html)
-#  placeholder 상태에서는 깨진 광고 요청 없이 자리 표시 박스만 보입니다.
+#  enabled / client 값이 실제 게시자 ID(ca-pub-...)면
+#  <head> 에 애드센스 로더 스크립트(자동광고)가 삽입됩니다. (_includes/metadata-hook.html)
 # ------------------------------------------------------------------
 adsense:
   enabled: true
   client: "ca-pub-8330917780229320"
-  slot_top: "0000000000"
-  slot_bottom: "0000000000"
 
 paginate: 10
 

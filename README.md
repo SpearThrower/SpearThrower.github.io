@@ -28,27 +28,19 @@ image:
 
 ## 애드센스 코드 넣는 곳
 
-`_config.yml` 의 `adsense:` 세 값만 바꾸면 됩니다.
+Google AdSense 자동광고만 사용합니다. 본문 안에 수동 광고 슬롯은 넣지 않습니다.
+`_config.yml` 의 `adsense:` 두 값이 실제 게시자 ID로 채워지면 `<head>` 에 로더 스크립트가 들어가고,
+광고 배치는 구글 자동광고가 처리합니다.
 
 ```yaml
 adsense:
   enabled: true
   client: "ca-pub-XXXXXXXXXXXXXXXX"   # ← 애드센스 게시자 ID
-  slot_top: "0000000000"              # ← 글 상단 광고 단위 slot
-  slot_bottom: "0000000000"           # ← 글 하단 광고 단위 slot
 ```
-
-값이 placeholder 인 동안에는 실제 광고 요청을 보내지 않고 자리 표시 박스만 보입니다.
-실제 값으로 바꾸면 다음이 자동으로 켜집니다.
 
 | 파일 | 역할 |
 | --- | --- |
-| `_includes/metadata-hook.html` | `<head>` 안의 애드센스 로더 스크립트 |
-| `_includes/adsense.html` | `<ins class="adsbygoogle">` 광고 단위 (상·하단 공용) |
-| `_layouts/post.html` | 본문 상단·하단에 광고 단위를 넣는 위치 |
-
-광고 단위를 직접 손으로 넣고 싶으면 `_layouts/post.html` 의
-`{% include adsense.html slot=... name="top" %}` 자리에 `<ins>` 태그를 그대로 붙여도 됩니다.
+| `_includes/metadata-hook.html` | `<head>` 안의 애드센스 로더 스크립트 (자동광고) |
 
 ## 광고 차단 감지 팝업
 
