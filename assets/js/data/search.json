@@ -1,0 +1,21 @@
+---
+layout: compress
+swcache: true
+---
+{%- comment -%}
+  Chirpy 7.6.0 + i18n: hidden 처리된 번역 글은 사이트 검색 색인에서 제외
+{%- endcomment -%}
+{% assign search_posts = site.posts | where_exp: "p", "p.hidden != true" %}
+[
+  {% for post in search_posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "date": {{ post.date | jsonify }},
+    {% capture content -%}{% include post-summary.html full_text=true %}{%- endcapture -%}
+    "content": {{ content | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]

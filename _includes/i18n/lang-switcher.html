@@ -1,0 +1,249 @@
+{%- comment -%}
+  ==================================================================
+  다국어 글 UI: 언어 전환 바 + 브라우저 언어 감지 안내 배너
+  ------------------------------------------------------------------
+  · 같은 translation_key 를 가진 번역 글이 2개 이상일 때만 그려진다.
+  · 언어 목록과 표시 순서는 _data/i18n.yml 의 languages 를 따른다.
+  · 강제 리다이렉트는 하지 않는다(SEO 안전).
+    브라우저 언어(navigator.languages)가 현재 글과 다른 지원 언어를
+    가리키고 localStorage 에 수동 선택 기록이 없을 때만, 작고 닫을 수 있는
+    배너에 전환 링크를 보여 준다.
+  · 언어 전환 링크(바/배너)를 누르면 localStorage["i18n-post-lang"] 에
+    고른 언어를 저장해 다음 방문부터 반영한다.
+  · 규칙은 docs/i18n-guide.md 참고.
+  ==================================================================
+{%- endcomment -%}
+{%- assign i18n_current = page.lang | default: "ko" -%}
+{%- if page.translation_key -%}
+  {%- assign i18n_posts = site.posts | where: "translation_key", page.translation_key -%}
+  {%- if i18n_posts.size > 1 -%}
+    {%- assign i18n_langs = site.data.i18n.languages -%}
+    <div
+      class="i18n-ui"
+      data-i18n-ui
+      data-i18n-current="{{ i18n_current }}"
+      data-i18n-key="{{ page.translation_key }}"
+    >
+      <nav class="i18n-lang-bar" aria-label="Language">
+        <i class="fas fa-globe fa-fw i18n-globe" aria-hidden="true"></i>
+        {%- assign i18n_printed = 0 -%}
+        {%- for lang_def in i18n_langs -%}
+          {%- assign code = lang_def[0] -%}
+          {%- assign tr = i18n_posts | where: "lang", code | first -%}
+          {%- if tr -%}
+            {%- assign label = lang_def[1].label | default: code -%}
+            {%- if i18n_printed > 0 -%}
+              <span class="i18n-lang-sep" aria-hidden="true">|</span>
+            {%- endif -%}
+            {%- if code == i18n_current -%}
+              <span class="i18n-lang-item i18n-lang-current" lang="{{ code }}" aria-current="page">{{ label }}</span>
+            {%- else -%}
+              <a class="i18n-lang-item i18n-lang-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" data-i18n-switch="{{ code }}">{{ label }}</a>
+            {%- endif -%}
+            {%- assign i18n_printed = i18n_printed | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      <div class="i18n-banner" data-i18n-banner role="note" hidden>
+        <i class="fas fa-language fa-fw i18n-banner-icon" aria-hidden="true"></i>
+        {%- for lang_def in i18n_langs -%}
+          {%- assign code = lang_def[0] -%}
+          {%- assign tr = i18n_posts | where: "lang", code | first -%}
+          {%- if tr and code != i18n_current -%}
+            {%- assign prompt = lang_def[1].switch_prompt | default: code -%}
+            <a class="i18n-banner-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" data-i18n-banner-link="{{ code }}" data-i18n-switch="{{ code }}" hidden>{{ prompt }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+        <button
+          type="button"
+          class="i18n-banner-close"
+          data-i18n-banner-close
+          aria-label="닫기 / Close language suggestion"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <style>
+      .i18n-ui {
+        margin: 0 0 1.15rem;
+      }
+
+      .i18n-lang-bar {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.1rem;
+        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--btn-border-color, var(--bs-border-color, #e9ecef));
+        border-radius: 0.5rem;
+        background: var(--card-bg, var(--bs-body-bg, #fff));
+        color: var(--text-muted-color, var(--bs-secondary-color, #6c757d));
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .i18n-globe {
+        margin-right: 0.15rem;
+      }
+
+      .i18n-lang-item {
+        padding: 0.05rem 0.4rem;
+        border-radius: 0.3rem;
+      }
+
+      .i18n-lang-current {
+        background: var(--inline-code-bg, rgb(128 128 128 / 12%));
+        color: var(--text-color, var(--bs-body-color, #34343c));
+        font-weight: 600;
+      }
+
+      a.i18n-lang-link {
+        color: var(--link-color, var(--bs-link-color, #0056b2));
+        text-decoration: none;
+      }
+
+      a.i18n-lang-link:hover,
+      a.i18n-lang-link:focus-visible {
+        text-decoration: underline;
+      }
+
+      .i18n-lang-sep {
+        margin: 0 0.15rem;
+        opacity: 0.55;
+      }
+
+      .i18n-banner {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.55rem;
+        padding: 0.45rem 0.7rem;
+        border: 1px solid var(--btn-border-color, var(--bs-border-color, #e9ecef));
+        border-left: 3px solid var(--link-color, var(--bs-link-color, #0056b2));
+        border-radius: 0.4rem;
+        background: var(--sidebar-bg, var(--bs-tertiary-bg, #f6f8fa));
+        color: var(--text-color, var(--bs-body-color, #34343c));
+        font-size: 0.88rem;
+      }
+
+      .i18n-banner[hidden],
+      .i18n-banner-link[hidden] {
+        display: none;
+      }
+
+      .i18n-banner-icon {
+        color: var(--link-color, var(--bs-link-color, #0056b2));
+      }
+
+      a.i18n-banner-link {
+        color: var(--link-color, var(--bs-link-color, #0056b2));
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a.i18n-banner-link:hover,
+      a.i18n-banner-link:focus-visible {
+        text-decoration: underline;
+      }
+
+      .i18n-banner-close {
+        margin-left: auto;
+        padding: 0 0.25rem;
+        border: 0;
+        background: transparent;
+        color: var(--text-muted-color, var(--bs-secondary-color, #6c757d));
+        font-size: 1.15rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .i18n-banner-close:hover,
+      .i18n-banner-close:focus-visible {
+        color: var(--text-color, var(--bs-body-color, #34343c));
+      }
+    </style>
+
+    <script>
+      (function () {
+        var root = document.querySelector("[data-i18n-ui]");
+        if (!root) return;
+
+        var PREF_KEY = "i18n-post-lang";
+        var current = root.getAttribute("data-i18n-current") || "ko";
+        var key = root.getAttribute("data-i18n-key") || "";
+        var banner = root.querySelector("[data-i18n-banner]");
+        if (!banner) return;
+
+        function read(name) {
+          try {
+            return window.localStorage.getItem(name);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function store(name, value) {
+          try {
+            window.localStorage.setItem(name, value);
+          } catch (e) {
+            /* private mode etc. */
+          }
+        }
+
+        /* 언어 전환 링크(바 또는 배너)를 누르면 고른 언어를 기억한다. (한 줄 주석은 compress_html 이 줄바꿈을 합쳐 버려 뒤 코드를 먹으므로 쓰지 않는다) */
+        root.addEventListener("click", function (ev) {
+          var link = ev.target.closest ? ev.target.closest("[data-i18n-switch]") : null;
+          if (link) store(PREF_KEY, link.getAttribute("data-i18n-switch"));
+        });
+
+        /* 이 글의 배너를 이미 닫았다면 다시 띄우지 않는다. */
+        if (read("i18n-banner-dismissed:" + key)) return;
+
+        var prefs = [];
+        var saved = read(PREF_KEY);
+        if (saved) {
+          prefs = [saved];
+        } else if (navigator.languages && navigator.languages.length) {
+          prefs = Array.prototype.slice.call(navigator.languages);
+        } else if (navigator.language) {
+          prefs = [navigator.language];
+        }
+
+        var preferred = null;
+        for (var i = 0; i < prefs.length; i++) {
+          var code = String(prefs[i] || "")
+            .toLowerCase()
+            .split("-")[0];
+          if (!/^[a-z]{2,3}$/.test(code)) continue;
+          if (code === current) {
+            preferred = current;
+            break;
+          }
+          if (root.querySelector('[data-i18n-banner-link="' + code + '"]')) {
+            preferred = code;
+            break;
+          }
+        }
+
+        if (!preferred || preferred === current) return;
+
+        var target = root.querySelector('[data-i18n-banner-link="' + preferred + '"]');
+        if (!target) return;
+
+        target.hidden = false;
+        banner.hidden = false;
+
+        var close = banner.querySelector("[data-i18n-banner-close]");
+        if (close) {
+          close.addEventListener("click", function () {
+            banner.hidden = true;
+            store("i18n-banner-dismissed:" + key, "1");
+          });
+        }
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

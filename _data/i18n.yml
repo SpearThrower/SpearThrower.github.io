@@ -1,0 +1,22 @@
+# 다국어 번역 글 설정 (기본 언어: ko)
+#
+# - label          : 언어 전환 바에 보이는 이름(그 언어의 고유 표기)
+# - switch_prompt  : 다른 언어 글을 읽는 독자에게 띄우는 안내 배너 문구
+#
+# 새 언어를 붙일 때는 여기에 항목을 추가하고
+# _posts/<언어코드>/ 폴더에 번역 글을 두면 된다. (docs/i18n-guide.md 참고)
+# 아래 순서가 언어 전환 바에 표시되는 순서다.
+
+languages:
+  ko:
+    label: "한국어"
+    switch_prompt: "한국어로 읽기 →"
+  en:
+    label: "English"
+    switch_prompt: "Read this post in English →"
+  ja:
+    label: "日本語"
+    switch_prompt: "日本語で読む →"
+  es:
+    label: "Español"
+    switch_prompt: "Leer en español →"

@@ -25,3 +25,31 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
 {%- endif -%}
+
+{%- comment -%}
+  ==================================================================
+  다국어 글 SEO: hreflang 대체 링크 (순수 Liquid)
+  ------------------------------------------------------------------
+  같은 translation_key 를 가진 모든 언어 글을 site.posts 에서 찾아
+  언어별 <link rel="alternate" hreflang="..."> 와
+  x-default(기본 언어 ko) 를 출력한다.
+  번역 글이 2개 이상일 때만 출력하고, 일반 페이지에는 아무것도 출력하지 않는다.
+  규칙은 docs/i18n-guide.md 참고.
+  ==================================================================
+{%- endcomment -%}
+{%- if page.translation_key -%}
+  {%- assign i18n_hreflang_posts = site.posts | where: "translation_key", page.translation_key -%}
+  {%- if i18n_hreflang_posts.size > 1 -%}
+  <!-- i18n hreflang -->
+  {%- assign i18n_hreflang_sorted = i18n_hreflang_posts | sort: "lang" -%}
+  {%- for t in i18n_hreflang_sorted -%}
+    {%- assign t_lang = t.lang | default: "ko" -%}
+  <link rel="alternate" hreflang="{{ t_lang }}" href="{{ t.url | absolute_url }}">
+  {%- endfor -%}
+  {%- assign i18n_hreflang_default = i18n_hreflang_posts | where_exp: "p", "p.lang == nil or p.lang == 'ko'" | first -%}
+  {%- if i18n_hreflang_default == nil -%}
+    {%- assign i18n_hreflang_default = i18n_hreflang_sorted | first -%}
+  {%- endif -%}
+  <link rel="alternate" hreflang="x-default" href="{{ i18n_hreflang_default.url | absolute_url }}">
+  {%- endif -%}
+{%- endif -%}
