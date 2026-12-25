@@ -1,0 +1,55 @@
+<!-- Navigation buttons at the bottom of the post. (Chirpy 7.6.0 + i18n: 같은 언어 글끼리만 이전/다음으로 연결) -->
+{% assign page_lang = page.lang | default: 'ko' %}
+{% assign lang_posts = site.posts | where: 'lang', page_lang %}
+{% assign current_index = -1 %}
+{% for p in lang_posts %}
+  {% if p.url == page.url %}
+    {% assign current_index = forloop.index0 %}
+  {% endif %}
+{% endfor %}
+
+{% assign previous_post = nil %}
+{% assign next_post = nil %}
+{% if current_index >= 0 %}
+  {% assign newer_index = current_index | minus: 1 %}
+  {% assign older_index = current_index | plus: 1 %}
+  {% if newer_index >= 0 %}
+    {% assign next_post = lang_posts[newer_index] %}
+  {% endif %}
+  {% if older_index < lang_posts.size %}
+    {% assign previous_post = lang_posts[older_index] %}
+  {% endif %}
+{% endif %}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if previous_post %}
+    <a
+      href="{{ site.baseurl }}{{ previous_post.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ previous }}"
+    >
+      <p>{{ previous_post.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if next_post %}
+    <a
+      href="{{ site.baseurl }}{{ next_post.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ next }}"
+    >
+      <p>{{ next_post.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>

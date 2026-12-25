@@ -213,6 +213,40 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+  # --- 다국어 번역 글 (규칙: docs/i18n-guide.md) ---------------------------------
+  # 기본 언어는 ko. 한국어 글은 _posts/ 에 두고 lang을 따로 쓰지 않아도 ko로 잡힌다.
+  # 번역 글은 _posts/<언어코드>/ 에 두면 아래 기본값이 자동으로 붙는다.
+  #   lang / hidden(메인·아카이브·검색·사이드바 목록에서 제외, sitemap과 직접 URL은 유지) / permalink
+  - scope:
+      path: "_posts"
+      type: posts
+    values:
+      lang: ko
+      locale: ko_KR
+  - scope:
+      path: "_posts/en"
+      type: posts
+    values:
+      lang: en
+      locale: en_US
+      hidden: true
+      permalink: /en/posts/:title/
+  - scope:
+      path: "_posts/ja"
+      type: posts
+    values:
+      lang: ja
+      locale: ja_JP
+      hidden: true
+      permalink: /ja/posts/:title/
+  - scope:
+      path: "_posts/es"
+      type: posts
+    values:
+      lang: es
+      locale: es_ES
+      hidden: true
+      permalink: /es/posts/:title/
 
 sass:
   style: compressed
