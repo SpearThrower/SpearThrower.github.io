@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /norobots/
+
+Sitemap: https://spearthrower.github.io/sitemap.xml
