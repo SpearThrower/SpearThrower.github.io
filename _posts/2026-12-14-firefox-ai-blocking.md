@@ -3,7 +3,7 @@ title: "파이어폭스에서 AI 기능과 AI 슬롭 차단하기: AI 컨트롤�
 date: 2026-12-14 18:00:00 +0900
 categories: [브라우저, AI 차단]
 tags: [Firefox, uBlock Origin, AI 슬롭 차단, 프라이버시, 웹서핑 팁]
-description: "파이어폭스 148부터 생긴 AI 컨트롤로 번역과 사이드바 챗봇 같은 브라우저 AI 기능을 한 번에 끄고, uBlock Origin 필터 목록 두 개로 구글 AI 개요와 이미지 검색의 AI 슬롭까지 걸러내는 실전 순서를 주의점과 함께 정리했다."
+description: "파이어폭스 148의 AI 컨트롤로 브라우저 AI 기능을 끄고, uBlock Origin 필터 목록 두 개로 구글 AI 개요와 이미지 검색의 AI 슬롭까지 거르는 순서를 정리해보았다."
 image:
   path: /assets/img/posts/2026-12-14-firefox-ai-blocking-cover.jpg
   alt: "여우가 노트북 옆에서 카드 더미를 걸러내는 방패를 바라보는 일러스트"

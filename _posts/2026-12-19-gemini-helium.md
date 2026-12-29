@@ -3,7 +3,7 @@ title: "Gemini Helium 성능 변화와 토큰 차이: Gemini 4 Hydrogen 대비 �
 date: 2026-12-19 16:00:00 +0900
 categories: [AI 도구, 모델 비교]
 tags: [Gemini Helium, 제미나이 헬륨, 구글 AI, 토큰 비용, 벤치마크]
-description: "구글 Gemini Helium이 Gemini 4 Hydrogen보다 달라진 성능을 벤치마크 표와 그래프로 정리해보았다."
+description: "구글 Gemini Helium이 Gemini 4 Hydrogen보다 나아진 영역과 후퇴한 영역을 벤치마크 표와 그래프로 비교해 정리해보았다."
 image:
   path: /assets/img/posts/2026-12-19-gemini-helium-cover.jpg
   alt: ""

@@ -3,7 +3,7 @@ title: "옵시디언에 Ollama 로컬 AI 연결하기: 노트 요약·질문·�
 date: 2026-12-16 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [옵시디언, Ollama, 로컬AI, NotionAI, 개인정보보호]
-description: "옵시디언에 Ollama와 임베딩 모델을 붙여 일기·강의록·업무 메모를 외부 전송 없이 요약하고 볼트 전체에 질문하는 순서를 정리한다. Notion AI와 데이터 흐름이 어떻게 다른지, RAM·VRAM과 모바일 접속 주의점까지 담았다."
+description: "옵시디언에 Ollama와 임베딩 모델을 붙여 노트를 외부 전송 없이 요약하고 볼트 전체에 질문하는 순서를 Notion AI와 비교해 정리해보았다."
 image:
   path: /assets/img/posts/2026-12-16-obsidian-local-ai-cover.jpg
   alt: "노트 더미와 보랏빛 결정, 칩, 채팅창이 한 패널 안에서 연결되고 바깥 클라우드와는 선이 끊긴 모습을 그린 에디토리얼 일러스트"
