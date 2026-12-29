@@ -10,6 +10,8 @@ image:
   alt: "구글의 나노 바나나"
 toc: true
 pin: false
+lang: ko
+translation_key: nano-banana-3-guide
 ---
 이미지 생성 AI를 블로그나 실무 문서에 쓰다 보면 꼭 번거로운 순간이 옵니다. 배경에 놓인 소품 색깔 하나만 바꾸고 싶은데 프롬프트를 다시 돌리면 멀쩡하던 주인공 얼굴과 구도까지 전부 달라지고 말죠.
 

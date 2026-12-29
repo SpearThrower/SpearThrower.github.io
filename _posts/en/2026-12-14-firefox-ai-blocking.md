@@ -90,8 +90,6 @@ After you add them, the lists refresh automatically once a day. When you want a 
 
 If an element that isn't on any list remains, you can erase it yourself with the element picker. Click the uBlock Origin icon, turn on the eyedropper-shaped button, and click the part you want gone; candidate filters appear. Narrow the scope while checking the preview, then click Create to save it to My filters. The lightning-bolt zapper beside it is a temporary removal that comes back when you refresh, so use the picker when you want something to stay hidden.
 
-[Add a two-line note here about what you tried yourself]
-
 If nothing changes after you attach the lists, it may be because your browser has been open for a long time. The method the list maintainers give is to close all windows, wait a few seconds, and open them again. If it still looks the same, clear the cache and check in a new tab.
 
 ## Things to watch out for

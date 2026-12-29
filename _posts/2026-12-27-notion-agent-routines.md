@@ -8,6 +8,8 @@ image:
   alt: ""
 toc: true
 description: "Notion Agent 루틴을 예약 실행하는 방법과 개인 루틴·커스텀 에이전트의 차이, 요금제와 권한 주의점을 공식 문서 기준으로 정리해보았다."
+lang: ko
+translation_key: notion-agent-routines
 ---
 
 노션에서 반복 업무를 자동으로 돌리려면 먼저 개인용 루틴(Routine)과 팀용 커스텀 에이전트(Custom Agent) 중 어느 쪽이 내 상황에 맞는지 가려야 한다. 루틴은 내 노션 에이전트가 정한 시간에 혼자 일하는 가장 단순한 자동화이고 커스텀 에이전트는 별도 권한과 이벤트 반응을 갖춘 팀원 같은 존재다.
