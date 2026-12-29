@@ -250,6 +250,17 @@ defaults:
       locale: es_ES
       hidden: true
       permalink: /es/posts/:title/
+  # 아랍어는 오른쪽에서 왼쪽(RTL)으로 읽는다. dir: rtl 이 _layouts/post.html 에서
+  # 글 본문(제목·본문·하단 정보)에 dir="rtl" 을 붙이는 신호로 쓰인다.
+  - scope:
+      path: "_posts/ar"
+      type: posts
+    values:
+      lang: ar
+      locale: ar
+      dir: rtl
+      hidden: true
+      permalink: /ar/posts/:title/
 
 sass:
   style: compressed
