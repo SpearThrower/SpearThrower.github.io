@@ -2,6 +2,8 @@
 #
 # - label          : 언어 전환 바에 보이는 이름(그 언어의 고유 표기)
 # - switch_prompt  : 다른 언어 글을 읽는 독자에게 띄우는 안내 배너 문구
+# - dir            : (선택) 그 언어의 글쓰기 방향. 오른쪽에서 왼쪽으로 쓰는 언어만 rtl 로 적는다. (기본 ltr)
+#                    언어 전환 바·배너 링크의 dir 속성에 쓰인다.
 #
 # 새 언어를 붙일 때는 여기에 항목을 추가하고
 # _posts/<언어코드>/ 폴더에 번역 글을 두면 된다. (docs/i18n-guide.md 참고)
@@ -20,3 +22,7 @@ languages:
   es:
     label: "Español"
     switch_prompt: "Leer en español →"
+  ar:
+    label: "العربية"
+    switch_prompt: "اقرأ هذا المقال بالعربية →"
+    dir: rtl

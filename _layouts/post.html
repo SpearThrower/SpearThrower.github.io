@@ -13,7 +13,78 @@ script_includes:
 
 {% include toc-status.html %}
 
-<article class="px-1" data-toc="{{ enable_toc }}">
+{%- comment -%}
+  RTL(오른쪽에서 왼쪽) 글 판단
+  · _config.yml 의 _posts/ar 기본값(dir: rtl) 또는 page.lang == "ar" 이면 true
+  · dir="rtl" 은 <article> 에만 붙인다. 사이드바·상단바·포스트 이동 버튼은
+    <article> 바깥(테마 기본 LTR 레이아웃)에 그대로 남는다. (docs/i18n-guide.md 참고)
+{%- endcomment -%}
+{%- assign post_dir = page.dir | default: "" -%}
+{%- assign post_lang = page.lang | default: "ko" -%}
+{%- assign post_is_rtl = false -%}
+{%- if post_dir == "rtl" or post_lang == "ar" -%}
+  {%- assign post_is_rtl = true -%}
+{%- endif -%}
+
+<article class="px-1" data-toc="{{ enable_toc }}"{% if post_is_rtl %} dir="rtl"{% endif %}>
+  {% if post_is_rtl %}
+    <style>
+      /* RTL 글: Chirpy 테마의 물리 방향(left/right) 규칙을 글 본문 안에서만 뒤집는다. */
+      article[dir="rtl"] .content blockquote {
+        border-left: 0;
+        border-right: 0.125rem solid var(--blockquote-border-color);
+        padding-left: 0;
+        padding-right: 1rem;
+      }
+
+      article[dir="rtl"] .content blockquote[class^="prompt-"] {
+        padding: 1rem 3rem 1rem 1rem;
+      }
+
+      article[dir="rtl"] .content blockquote[class^="prompt-"]::before {
+        left: auto;
+        right: 0.25rem;
+      }
+
+      article[dir="rtl"] .content dl > dd {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+
+      article[dir="rtl"] .content ul.task-list li > i {
+        margin-left: 0;
+        margin-right: -1.25rem;
+      }
+
+      article[dir="rtl"] .content ul.task-list input[type="checkbox"] {
+        margin: 0 -1.3rem 0.2rem 0.5rem;
+      }
+
+      /* 코드는 아랍어 문장 안에서도 왼쪽에서 오른쪽으로 읽는다. */
+      article[dir="rtl"] .content pre,
+      article[dir="rtl"] .content code,
+      article[dir="rtl"] .content kbd {
+        direction: ltr;
+        text-align: left;
+        unicode-bidi: isolate;
+      }
+
+      article[dir="rtl"] .footnotes > ol {
+        padding-left: 0;
+        padding-right: 2rem;
+      }
+
+      article[dir="rtl"] .footnotes > ol > li > p {
+        margin-left: 0;
+        margin-right: 0.25em;
+      }
+
+      article[dir="rtl"] .reversefootnote {
+        margin-left: 0;
+        margin-right: 0.25em;
+      }
+    </style>
+  {% endif %}
   <header>
     <h1 data-toc-skip>{{ page.title }}</h1>
     {% if page.description %}

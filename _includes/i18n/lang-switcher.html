@@ -4,6 +4,8 @@
   ------------------------------------------------------------------
   · 같은 translation_key 를 가진 번역 글이 2개 이상일 때만 그려진다.
   · 언어 목록과 표시 순서는 _data/i18n.yml 의 languages 를 따른다.
+  · 언어별 링크에는 lang 과 함께 dir 도 붙인다(i18n.yml 의 dir, 없으면 ltr).
+    아랍어(ar)처럼 RTL 언어의 링크는 dir="rtl" 로 그려져 RTL 본문 안에서도 깨지지 않는다.
   · 강제 리다이렉트는 하지 않는다(SEO 안전).
     브라우저 언어(navigator.languages)가 현재 글과 다른 지원 언어를
     가리키고 localStorage 에 수동 선택 기록이 없을 때만, 작고 닫을 수 있는
@@ -32,13 +34,14 @@
           {%- assign tr = i18n_posts | where: "lang", code | first -%}
           {%- if tr -%}
             {%- assign label = lang_def[1].label | default: code -%}
+            {%- assign lang_dir = lang_def[1].dir | default: "ltr" -%}
             {%- if i18n_printed > 0 -%}
               <span class="i18n-lang-sep" aria-hidden="true">|</span>
             {%- endif -%}
             {%- if code == i18n_current -%}
-              <span class="i18n-lang-item i18n-lang-current" lang="{{ code }}" aria-current="page">{{ label }}</span>
+              <span class="i18n-lang-item i18n-lang-current" lang="{{ code }}" dir="{{ lang_dir }}" aria-current="page">{{ label }}</span>
             {%- else -%}
-              <a class="i18n-lang-item i18n-lang-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" data-i18n-switch="{{ code }}">{{ label }}</a>
+              <a class="i18n-lang-item i18n-lang-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" dir="{{ lang_dir }}" data-i18n-switch="{{ code }}">{{ label }}</a>
             {%- endif -%}
             {%- assign i18n_printed = i18n_printed | plus: 1 -%}
           {%- endif -%}
@@ -52,7 +55,8 @@
           {%- assign tr = i18n_posts | where: "lang", code | first -%}
           {%- if tr and code != i18n_current -%}
             {%- assign prompt = lang_def[1].switch_prompt | default: code -%}
-            <a class="i18n-banner-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" data-i18n-banner-link="{{ code }}" data-i18n-switch="{{ code }}" hidden>{{ prompt }}</a>
+            {%- assign lang_dir = lang_def[1].dir | default: "ltr" -%}
+            <a class="i18n-banner-link" href="{{ tr.url | relative_url }}" hreflang="{{ code }}" lang="{{ code }}" dir="{{ lang_dir }}" data-i18n-banner-link="{{ code }}" data-i18n-switch="{{ code }}" hidden>{{ prompt }}</a>
           {%- endif -%}
         {%- endfor -%}
         <button
@@ -86,7 +90,7 @@
       }
 
       .i18n-globe {
-        margin-right: 0.15rem;
+        margin-inline-end: 0.15rem;
       }
 
       .i18n-lang-item {
@@ -122,7 +126,7 @@
         margin-top: 0.55rem;
         padding: 0.45rem 0.7rem;
         border: 1px solid var(--btn-border-color, var(--bs-border-color, #e9ecef));
-        border-left: 3px solid var(--link-color, var(--bs-link-color, #0056b2));
+        border-inline-start: 3px solid var(--link-color, var(--bs-link-color, #0056b2));
         border-radius: 0.4rem;
         background: var(--sidebar-bg, var(--bs-tertiary-bg, #f6f8fa));
         color: var(--text-color, var(--bs-body-color, #34343c));
@@ -150,7 +154,7 @@
       }
 
       .i18n-banner-close {
-        margin-left: auto;
+        margin-inline-start: auto;
         padding: 0 0.25rem;
         border: 0;
         background: transparent;
