@@ -167,6 +167,9 @@ pwa:
 adsense:
   enabled: true
   client: "ca-pub-8330917780229320"
+  # AdSense 승인 완료 전까지는 광고 차단 안내 팝업을 자동으로 띄우지 않습니다.
+  # 승인 후 true 로 바꾸면 자동 감지를 켭니다. (?test_adblock=1 미리보기는 항상 동작)
+  anti_adblock: false
 
 paginate: 10
 
