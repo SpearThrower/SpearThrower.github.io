@@ -8,6 +8,8 @@ image:
   path: /assets/img/posts/243690_249901_3254.png
   alt: ""
 toc: true
+lang: ko
+translation_key: modu-ai-guide
 ---
 
 ## 빠른 결론

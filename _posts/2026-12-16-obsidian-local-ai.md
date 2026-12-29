@@ -8,6 +8,8 @@ image:
   path: /assets/img/posts/2026-12-16-obsidian-local-ai-cover.jpg
   alt: "노트 더미와 보랏빛 결정, 칩, 채팅창이 한 패널 안에서 연결되고 바깥 클라우드와는 선이 끊긴 모습을 그린 에디토리얼 일러스트"
 toc: true
+lang: ko
+translation_key: obsidian-local-ai
 ---
 
 노트 내용을 외부 서버로 보내지 않고 AI로 요약하고 질문하려면 옵시디언에 Ollama(오라마, 내 컴퓨터에서 언어 모델을 돌리는 실행 프로그램)를 붙이면 된다. 노트와 모델이 전부 내 PC 안에서 움직인다.

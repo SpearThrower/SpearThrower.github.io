@@ -8,6 +8,8 @@ image:
   path: /assets/img/posts/2026-12-20-google-workspace-gemini-agent-minis-docs-sheets-cover.jpg
   alt: ""
 toc: true
+lang: ko
+translation_key: google-workspace-gemini-agent-minis-docs-sheets
 ---
 
 구글 Docs와 Sheets에서 Gemini 에이전트(목표를 하나 주면 여러 앱을 오가며 단계별 작업을 처리하는 AI 비서)와 미니(특정 역할이나 프로젝트에 맞춰 만드는 맞춤 에이전트)를 쓰려면, 내 Workspace에 기능이 열렸는지와 문서에 어떤 권한을 줄지만 먼저 정하면 된다. Google은 2026년 12월 9일 Gemini agent와 minis를 Workspace 전반으로 확대해 발표했고, 12월 16일에는 Business 요금제 고객을 위한 관리자 옵트인(관리자가 설정을 직접 켜는 절차)을 열었으며, 12월 18일에는 Google Chat 대화 목록에 에이전트만 따로 모아 보는 Agents 섹션까지 추가했다. 기능이 여러 문서와 앱에 흩어져 있어 복잡해 보이지만, 실제 흐름은 계정 확인, Docs 권한 선택, Sheets 교차 앱 정리, Workspace Studio 승인·취소 관리로 단순하게 이어진다.

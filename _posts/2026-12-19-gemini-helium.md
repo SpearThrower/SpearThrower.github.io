@@ -8,6 +8,8 @@ image:
   path: /assets/img/posts/2026-12-19-gemini-helium-cover.jpg
   alt: ""
 toc: true
+lang: ko
+translation_key: gemini-helium
 ---
 
 구글은 2026년 12월 18일, Gemini 4 Hydrogen을 5주 만에 대체하는 경량·고속 모델 'Gemini Helium'을 공개했다. 숫자 세대명을 떼고 새 이름을 붙였지만 바탕은 전 버전인 Hydrogen이고, 개발자가 외부 프로그램에서 모델을 불러 쓰는 통로인 API(Application Programming Interface)의 가격도 입력 100만 토큰(AI가 글을 잘라 이해하는 최소 단위)당 $1.50, 출력 100만 토큰당 $7.50으로 같다.
