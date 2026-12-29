@@ -4,7 +4,7 @@ title: "나노 바나나 3 실전 활용법: 레이어 분리와 투명 배경�
 date: 2026-12-14 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [나노 바나나 3, Gemini, 이미지 생성, 레이어 분리, SVG 추출, 블로그 제작]
-description: "나노바나나3가 바뀐 점을 짚어보고 최신기능 활용법을 살펴봅니다."
+description: "나노 바나나 3의 레이어 분리와 투명 배경, 레이어 SVG 내보내기로 블로그 썸네일과 본문 그래픽을 다시 만들지 않고 고치는 워크플로우를 정리해보았다."
 image:
   path: /assets/img/posts/Gemini_Generated_Image_1h75f1h75f1h75f1.png
   alt: "구글의 나노 바나나"
@@ -76,8 +76,6 @@ Design a clean tech blog header graphic with a dark slate background (#1E293B) o
 ```
 
 한 번 만든 SVG 원본 파일을 보관해 두면 이후 포스팅부터는 AI 이미지 생성을 다시 돌릴 필요가 없습니다. 헤드라인 길이가 길어져도 텍스트 상자 크기만 조절하면 레이아웃이 무너지지 않습니다.
-
-[여기에 직접 써 본 2줄 메모를 넣어 주세요]
 
 ## 피클 같은 AI 비서와 결합하는 콘텐츠 자동화 파이프라인
 

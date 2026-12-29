@@ -3,7 +3,7 @@ title: "엑셀에서 Python과 Copilot 쓰는 법: 지원 기기 한계와 =PY·
 date: 2026-12-18 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [Excel, Python, Copilot, 데이터분석, Microsoft365]
-description: "엑셀에서 =PY 수식과 Copilot 고급 분석 모드로 파이썬 분석을 돌리는 순서를 정리한다. 클라우드 컨테이너 실행 구조와 모바일 미지원, 외부 파일 차단, Power Query 우회법, 자주 나는 오류 대처까지 공식 문서 기준으로 짚었다."
+description: "엑셀에서 =PY 수식과 Copilot 고급 분석으로 파이썬 분석을 돌리고, Power Query로 외부 데이터를 넘기는 순서와 기기별 한계를 정리해보았다."
 image:
   path: /assets/img/posts/2026-12-18-python-in-excel-copilot-cover.jpg
   alt: "스프레드시트 격자와 막대 차트, 점선 컨테이너 안의 클라우드가 연결된 모습을 그린 에디토리얼 일러스트"

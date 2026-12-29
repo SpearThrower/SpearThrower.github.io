@@ -3,7 +3,7 @@ title: "구글 Docs·Sheets에서 Gemini 에이전트와 미니(Minis) 쓰는 �
 date: 2026-12-20 18:00:00 +0900
 categories: [AI 도구, 실무 활용]
 tags: [Google Workspace, Gemini 에이전트, Google Docs, Google Sheets, Minis]
-description: "구글 Docs와 Sheets에서 Gemini 에이전트와 미니(Minis)를 쓰는 법부터 댓글 멘션 권한 설정, 시트 교차 앱 트래커 구축, Workspace Studio 승인·취소 관리와 주의할 한계까지 실전 순서대로 정리해보았다."
+description: "구글 Docs와 Sheets에서 Gemini 에이전트와 미니를 쓰는 법부터 댓글 멘션 권한, 시트 교차 앱 트래커, Workspace Studio 승인·취소 관리까지 정리해보았다."
 image:
   path: /assets/img/posts/2026-12-20-google-workspace-gemini-agent-minis-docs-sheets-cover.jpg
   alt: ""

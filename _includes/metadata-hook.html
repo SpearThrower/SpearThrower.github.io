@@ -2,9 +2,9 @@
   ==================================================================
   AdSense 1단계: <head> 안에 들어가는 애드센스 기본(로더) 스크립트
   ------------------------------------------------------------------
-  _config.yml 의 adsense.client 값이 실제 코드(ca-pub-...)로 바뀌면
-  아래 스크립트가 자동으로 head 에 삽입됩니다.
-  지금은 placeholder(ca-pub-XXXXXXXXXXXXXXXX)라서 주석으로만 남습니다.
+  _config.yml 의 adsense.enabled 가 true 이고 adsense.client 가
+  실제 코드(ca-pub-...)이면 아래 meta 태그와 로더 스크립트가
+  자동으로 head 에 삽입됩니다.
   ==================================================================
 {%- endcomment -%}
 
@@ -16,12 +16,14 @@
 
 {%- if ads_live -%}
   <!-- Google AdSense -->
+  <meta name="google-adsense-account" content="{{ ads_client }}">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ ads_client }}" crossorigin="anonymous" onerror="window.__adsenseBlocked=true"></script>
 {%- else -%}
   <!--
     Google AdSense 로더 스크립트 자리입니다.
     _config.yml 에서 adsense.client 를 실제 코드로 바꾸면 아래 태그가 그대로 출력됩니다.
 
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   -->
 {%- endif -%}
