@@ -41,8 +41,6 @@ To ask by voice, hold Right Command and Right Option on macOS, or Right Ctrl and
 
 The typed request uses Right Option on macOS and Right Alt on Windows and Linux. Hold the key and type the request. It fits when you already know the exact wording, or when you need names and numbers that are awkward to say out loud.
 
-[Add a two-line note here about what you tried yourself]
-
 ## Step-by-step: how to run it
 
 Setup takes one switch and one permission step. After that you move between apps and use three keys to dictate or ask for writing without opening Claude.
