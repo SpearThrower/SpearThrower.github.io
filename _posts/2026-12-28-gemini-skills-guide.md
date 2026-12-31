@@ -46,8 +46,6 @@ Chrome 데스크톱의 Gemini in Chrome에도 스킬이 들어갔다. 2026년 12
 
 [Chrome 업데이트 공식 글](https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/)은 여러 탭에 띄운 제품을 예산에 맞춰 비교하는 스킬을 예로 든다. 그런 스킬을 저장해 두면 쇼핑하다가 비교를 부탁할 때 Gemini가 그 틀을 직접 꺼낸다.
 
-[여기에 직접 써 본 2줄 메모를 넣어 주세요]
-
 ## 구체적인 실행 방법과 순서
 
 스킬은 Gemini 웹의 Skills 화면에서 만들고 Chrome에서는 `chrome://skills`에서 관리한다. 아래 순서대로 조건만 맞추면 새 스킬을 만들고 여러 개를 조합해 쓰는 데 오래 걸리지 않는다.

@@ -44,8 +44,6 @@ La petición escrita usa Option derecha en macOS y Alt derecha en Windows y Linu
 
 Las tres teclas empiezan igual: haz clic donde va el texto. Si hay texto seleccionado, sirve para editarlo o preguntar por él; el texto nuevo corto se escribe al momento y el largo o las preguntas aparecen antes en una vista previa o una tarjeta de respuesta.
 
-[Añade aquí una nota de dos líneas sobre lo que probaste tú mismo]
-
 ## Paso a paso: cómo usarlo
 
 La instalación se resuelve con un interruptor y un permiso en macOS. Una vez encendido, cambias de app y usas las tres teclas para dictar o pedir texto sin abrir Claude.
